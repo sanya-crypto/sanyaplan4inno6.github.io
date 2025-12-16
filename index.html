@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ใบงานแผนที่ 4: วิเคราะห์ความเป็นไปได้ของเทคโนโลยี SMART FARM</title>
+    <title>ใบงานแผนที่ 4: วิเคราะห์ความเป็นไปได้ของแนวคิดเทคโนโลยี SMART FARM</title>
     <style>
         :root {
-            --color-primary: #2E7D32;
-            --color-secondary: #4CAF50;
-            --color-accent: #FFC107;
-            --color-text: #1B5E20;
-            --color-light-bg: #E8F5E9;
-            --color-white: #FFFFFF;
-            --color-border: #81C784;
-            --color-error: #C62828;
-            --color-success: #2E7D32;
-            --color-warning: #F57F17;
+            --color-primary: #2d8659;
+            --color-primary-light: #4ca577;
+            --color-accent: #d4a574;
+            --color-bg: #f5f5f5;
+            --color-text: #333;
+            --color-border: #ddd;
+            --color-success: #27ae60;
+            --color-warning: #f39c12;
+            --color-info: #3498db;
+            --color-danger: #e74c3c;
         }
 
         * {
@@ -25,967 +25,815 @@
         }
 
         body {
-            font-family: 'Segoe UI', 'Tahoma', 'Arial Unicode MS', sans-serif;
-            background: linear-gradient(135deg, var(--color-light-bg) 0%, #F1F8E9 100%);
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background-color: var(--color-bg);
             color: var(--color-text);
             line-height: 1.6;
-            padding: 20px;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 900px;
             margin: 0 auto;
-            background: var(--color-white);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(46, 125, 50, 0.15);
-            overflow: hidden;
+            padding: 15px;
         }
 
-        .header {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-            color: var(--color-white);
-            padding: 30px;
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
             text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
         }
 
-        .header p {
-            font-size: 1.1em;
-            opacity: 0.95;
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
         }
 
-        .course-info {
+        .info-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            background: var(--color-light-bg);
-            padding: 20px;
-            border-bottom: 3px solid var(--color-border);
+            gap: 15px;
+            margin-bottom: 15px;
         }
 
-        .course-info div {
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-field {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
         }
 
-        .course-info label {
+        .info-field label {
             font-weight: 600;
             color: var(--color-primary);
-            min-width: 120px;
+            margin-bottom: 5px;
+            font-size: 14px;
         }
 
-        .course-info input {
-            flex: 1;
-            padding: 8px 12px;
-            border: 2px solid var(--color-border);
-            border-radius: 6px;
-            font-size: 0.95em;
-        }
-
-        .content {
-            padding: 30px;
+        .info-field input, .info-field textarea {
+            padding: 8px 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
         }
 
         .activity {
-            margin-bottom: 40px;
-            padding: 25px;
-            background: var(--color-light-bg);
-            border-left: 5px solid var(--color-primary);
+            background: white;
+            padding: 20px;
             border-radius: 8px;
-            page-break-inside: avoid;
-        }
-
-        .activity-title {
-            display: flex;
-            align-items: center;
             margin-bottom: 20px;
-            gap: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
 
-        .activity-number {
+        .activity-header {
             background: var(--color-primary);
-            color: var(--color-white);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: white;
+            padding: 15px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 8px 8px 0 0;
+            font-size: 18px;
             font-weight: bold;
-            font-size: 1.2em;
         }
 
-        .activity h2 {
-            color: var(--color-primary);
-            font-size: 1.4em;
-            flex: 1;
-        }
-
-        .instruction {
-            background: #FFFDE7;
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--color-accent);
-            font-size: 0.95em;
-        }
-
-        .form-group {
+        .question-block {
             margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: 8px;
-            font-size: 1em;
-        }
-
-        .form-group p {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 8px;
-            font-style: italic;
-        }
-
-        textarea, input[type="text"], input[type="date"], input[type="number"] {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid var(--color-border);
+            padding: 15px;
+            background: #fafafa;
             border-radius: 6px;
+            border-left: 3px solid var(--color-accent);
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .answer-box {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
             font-family: inherit;
-            font-size: 0.95em;
+            font-size: 14px;
             resize: vertical;
             min-height: 60px;
         }
 
-        textarea:focus, input[type="text"]:focus, input[type="date"]:focus, input[type="number"]:focus {
+        .answer-box:focus {
             outline: none;
-            border-color: var(--color-secondary);
-            box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(45, 134, 89, 0.1);
         }
 
-        input[type="number"] {
+        .answer-box-single {
             min-height: 40px;
         }
 
-        .numbered-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-
-        .list-item {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-        }
-
-        .list-number {
-            background: var(--color-secondary);
-            color: var(--color-white);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .list-item input {
-            flex: 1;
-            min-height: 40px;
-        }
-
-        .table-responsive {
+        .table-container {
             overflow-x: auto;
-            margin-bottom: 20px;
+            margin: 15px 0;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background: var(--color-white);
+            font-size: 14px;
         }
 
-        th, td {
-            border: 2px solid var(--color-border);
-            padding: 12px;
+        table th, table td {
+            padding: 10px;
             text-align: left;
+            border: 1px solid var(--color-border);
         }
 
-        th {
-            background: var(--color-secondary);
-            color: var(--color-white);
-            font-weight: 600;
+        table th {
+            background: #f0f0f0;
+            font-weight: bold;
+            color: var(--color-primary);
         }
 
-        tr:nth-child(even) {
-            background: #F5F5F5;
+        table tr:nth-child(even) {
+            background: #fafafa;
         }
 
-        .hint-box {
-            background: #E3F2FD;
-            border-left: 4px solid #1976D2;
-            padding: 12px 15px;
-            margin-bottom: 15px;
+        table input, table textarea {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid var(--color-border);
+            border-radius: 3px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        table textarea {
+            min-height: 40px;
+            resize: vertical;
+        }
+
+        .hint {
+            background: #e8f5e9;
+            border-left: 3px solid var(--color-success);
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #2e7d32;
             border-radius: 4px;
-            font-size: 0.9em;
-            color: #0D47A1;
+        }
+
+        .criteria-row {
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            gap: 15px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .criteria-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .criteria-row label {
+            font-weight: 500;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .criteria-row input {
+            padding: 8px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .criteria-total {
+            padding-top: 12px;
+            border-top: 2px solid var(--color-primary);
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            gap: 15px;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 600px) {
+            .criteria-total {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .strength-block {
+            padding: 15px;
+            background: #f0f9ff;
+            border-radius: 6px;
+            border-left: 3px solid var(--color-info);
+        }
+
+        .weakness-block {
+            padding: 15px;
+            background: #fff5f0;
+            border-radius: 6px;
+            border-left: 3px solid var(--color-warning);
+        }
+
+        .risk-block {
+            padding: 15px;
+            background: #ffe6e6;
+            border-radius: 6px;
+            border-left: 3px solid var(--color-danger);
+        }
+
+        .comparison-table {
+            margin: 15px 0;
+        }
+
+        .comparison-table textarea {
+            min-height: 60px;
         }
 
         .button-group {
             display: flex;
             gap: 10px;
+            justify-content: center;
             margin-top: 30px;
             flex-wrap: wrap;
         }
 
         button {
-            padding: 12px 24px;
+            padding: 12px 20px;
+            font-size: 14px;
             border: none;
             border-radius: 6px;
-            font-size: 1em;
-            font-weight: 600;
             cursor: pointer;
+            font-weight: 600;
             transition: all 0.3s ease;
         }
 
-        .btn-export {
+        .btn-primary {
             background: var(--color-primary);
-            color: var(--color-white);
-        }
-
-        .btn-export:hover {
-            background: #1B5E20;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .btn-clear {
-            background: #E0E0E0;
-            color: var(--color-text);
-        }
-
-        .btn-clear:hover {
-            background: #BDBDBD;
-        }
-
-        .group-info {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-            background: var(--color-white);
-            padding: 20px;
-            border: 2px solid var(--color-border);
-            border-radius: 8px;
-        }
-
-        .group-info div {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .group-info label {
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: 8px;
-        }
-
-        .group-info input {
-            padding: 10px;
-            border: 2px solid var(--color-border);
-            border-radius: 4px;
-            font-size: 0.95em;
-        }
-
-        .members-list {
-            background: var(--color-white);
-            padding: 20px;
-            border: 2px dashed var(--color-border);
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .members-list h3 {
-            color: var(--color-primary);
-            margin-bottom: 15px;
-            font-size: 1.1em;
-        }
-
-        .member-input {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-            align-items: center;
-        }
-
-        .member-input span {
-            background: var(--color-secondary);
-            color: var(--color-white);
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9em;
-            flex-shrink: 0;
-        }
-
-        .member-input input {
-            flex: 1;
-            min-height: 35px;
-        }
-
-        .two-column-input {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .two-column-input div {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .two-column-input label {
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: 8px;
-            font-size: 0.95em;
-        }
-
-        .two-column-input textarea {
-            min-height: 100px;
-        }
-
-        .criteria-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-
-        .criteria-table th, .criteria-table td {
-            border: 2px solid var(--color-border);
-            padding: 12px;
-            text-align: left;
-        }
-
-        .criteria-table th {
-            background: var(--color-secondary);
             color: white;
-            font-weight: 600;
         }
 
-        .criteria-table tr:nth-child(even) {
-            background: #F5F5F5;
+        .btn-primary:hover {
+            background: var(--color-primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(45, 134, 89, 0.2);
         }
 
-        .criteria-table input[type="number"] {
-            width: 100%;
-            min-height: 40px;
+        .btn-secondary {
+            background: var(--color-accent);
+            color: white;
         }
 
-        .technology-compare {
-            background: var(--color-white);
-            border: 2px solid var(--color-border);
-            border-radius: 8px;
-            padding: 20px;
+        .btn-secondary:hover {
+            background: #c9945f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(212, 165, 116, 0.2);
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 10px 15px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .tab-button.active {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        .character-count {
+            font-size: 12px;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        .comparison-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            margin: 15px 0;
         }
 
         .tech-row {
             margin-bottom: 20px;
             padding-bottom: 20px;
-            border-bottom: 2px solid var(--color-light-bg);
+            border-bottom: 1px solid var(--color-border);
         }
 
         .tech-row:last-child {
             border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
         }
 
-        .tech-label {
+        .tech-name {
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: 10px;
-            font-size: 1em;
-        }
-
-        .tech-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .tech-columns label {
-            display: block;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: 8px;
-            font-size: 0.95em;
-        }
-
-        .tech-columns textarea {
-            min-height: 80px;
-        }
-
-        .risk-box {
-            background: #FFF3E0;
-            border-left: 4px solid var(--color-warning);
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-        }
-
-        .risk-box label {
-            display: block;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: 8px;
-        }
-
-        .risk-box textarea {
-            min-height: 100px;
-        }
-
-        .section-header {
-            background: var(--color-secondary);
-            color: white;
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin: 20px 0 15px 0;
-            font-weight: 600;
-            font-size: 1.05em;
-        }
-
-        .comparison-box {
-            background: var(--color-light-bg);
-            border-left: 4px solid var(--color-primary);
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-        }
-
-        .comparison-box label {
-            display: block;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: 8px;
-        }
-
-        .comparison-box textarea {
-            min-height: 80px;
-        }
-
-        .footer {
-            background: var(--color-light-bg);
-            padding: 20px;
-            text-align: center;
-            border-top: 3px solid var(--color-border);
-            font-size: 0.9em;
-            color: #666;
-        }
-
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
-            .container {
-                box-shadow: none;
-            }
-            .button-group {
-                display: none;
-            }
-            .activity {
-                page-break-inside: avoid;
-            }
-        }
-
-        .icon {
-            font-size: 1.2em;
-            margin-right: 5px;
-        }
-
-        .total-row {
-            background: #FFF9C4;
-            font-weight: bold;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>📊 ใบงานแผนที่ 4: วิเคราะห์ความเป็นไปได้ของเทคโนโลยี SMART FARM</h1>
-            <p>ความคิดสร้างสรรค์และนวัตกรรม 6 (ว23202) | มัธยมศึกษาปีที่ 3</p>
-        </div>
+        <header>
+            <h1>📋 ใบงานแผนที่ 4: วิเคราะห์ความเป็นไปได้ของแนวคิดเทคโนโลยี SMART FARM</h1>
+            <p>รายวิชา: ความคิดสร้างสรรค์และนวัตกรรม 6 (ว23202) | ระดับชั้น: มัธยมศึกษาปีที่ 3</p>
+        </header>
 
-        <div class="course-info">
-            <div>
-                <label>📚 รายวิชา:</label>
-                <input type="text" value="ความคิดสร้างสรรค์และนวัตกรรม 6 (ว23202)" readonly>
-            </div>
-            <div>
-                <label>📅 ระดับชั้น:</label>
-                <input type="text" value="มัธยมศึกษาปีที่ 3 ภาคเรียนที่ 2/2568" readonly>
-            </div>
-            <div>
-                <label>🎯 หน่วยการเรียนรู้:</label>
-                <input type="text" value="หน่วยที่ 1: แนวคิดพื้นฐาน SMART FARM" readonly>
-            </div>
-            <div>
-                <label>📖 แผนการจัดการเรียนรู้:</label>
-                <input type="text" value="แผนที่ 4: วิเคราะห์ความเป็นไปได้" readonly>
-            </div>
-        </div>
-
-        <div class="content">
-            <div class="group-info">
-                <div>
-                    <label>👥 ชื่อกลุ่ม:</label>
-                    <input type="text" id="groupName" placeholder="เติมชื่อกลุ่มของคุณ">
+        <div class="info-section">
+            <h3 style="color: var(--color-primary); margin-bottom: 15px;">📝 ข้อมูลกลุ่ม</h3>
+            <div class="info-grid">
+                <div class="info-field">
+                    <label>ชื่อกลุ่ม</label>
+                    <input type="text" id="groupName" placeholder="กรอกชื่อกลุ่มของคุณ">
                 </div>
-                <div>
-                    <label>📆 วันที่:</label>
+                <div class="info-field">
+                    <label>วันที่</label>
                     <input type="date" id="groupDate">
                 </div>
             </div>
+            <div class="info-field" style="margin-bottom: 0;">
+                <label>สมาชิกกลุ่ม (คั่นด้วยเครื่องหมายจุลภาค)</label>
+                <textarea id="groupMembers" class="answer-box" placeholder="ชื่อที่ 1, ชื่อที่ 2, ชื่อที่ 3, ..."></textarea>
+            </div>
+        </div>
 
-            <div class="members-list">
-                <h3>📝 สมาชิกกลุ่ม</h3>
-                <div class="member-input">
-                    <span>1</span>
-                    <input type="text" id="member1" placeholder="ชื่อสมาชิกคนที่ 1">
+        <div class="tabs" id="tabs">
+            <button class="tab-button active" onclick="switchTab(1)">✏️ กิจกรรมที่ 1</button>
+            <button class="tab-button" onclick="switchTab(2)">📊 กิจกรรมที่ 2</button>
+            <button class="tab-button" onclick="switchTab(3)">🔍 กิจกรรมที่ 3</button>
+            <button class="tab-button" onclick="switchTab(4)">⚠️ กิจกรรมที่ 4</button>
+            <button class="tab-button" onclick="switchTab(5)">🌱 กิจกรรมที่ 5</button>
+            <button class="tab-button" onclick="switchTab(6)">✅ กิจกรรมที่ 6</button>
+        </div>
+
+        <!-- Activity 1 -->
+        <div id="activity1" class="tab-content active">
+            <div class="activity">
+                <div class="activity-header">✏️ กิจกรรมที่ 1: ทบทวนผลการทดสอบเบื้องต้น</div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ จากการทดสอบเบื้องต้น เทคโนโลยี SMART FARM ใดที่กลุ่มของนักเรียนคิดว่า "น่าสนใจที่สุด" และเพราะอะไร?</div>
+                    <textarea id="q1_interesting_tech" class="answer-box" placeholder="อธิบายเทคโนโลยีที่น่าสนใจและเหตุผล..."></textarea>
+                    <div class="character-count"><span id="q1_interesting_tech_count">0</span>/600</div>
                 </div>
-                <div class="member-input">
-                    <span>2</span>
-                    <input type="text" id="member2" placeholder="ชื่อสมาชิกคนที่ 2">
+
+                <div class="question-block">
+                    <div class="question-text">❓ อะไรคือ "ปัจจัยสำคัญ" ที่ต้องพิจารณาในการวิเคราะห์ความเป็นไปได้ของเทคโนโลยี SMART FARM?</div>
+                    <textarea id="q1_key_factors" class="answer-box" placeholder="เขียนปัจจัยสำคัญ เช่น ต้นทุน ความยากง่าย ความเหมาะสมกับพื้นที่ ผลตอบแทน..."></textarea>
+                    <div class="character-count"><span id="q1_key_factors_count">0</span>/600</div>
                 </div>
-                <div class="member-input">
-                    <span>3</span>
-                    <input type="text" id="member3" placeholder="ชื่อสมาชิกคนที่ 3">
-                </div>
-                <div class="member-input">
-                    <span>4</span>
-                    <input type="text" id="member4" placeholder="ชื่อสมาชิกคนที่ 4">
+
+                <div class="hint">
+                    💡 <strong>ตัวอย่างปัจจัยสำคัญ:</strong> ต้นทุนการลงทุน ความเหมาะสมกับพื้นที่ ผลตอบแทนที่คาดว่าจะได้ ความยากง่ายในการใช้งาน ผลกระทบต่อสิ่งแวดล้อม การยอมรับของชุมชน
                 </div>
             </div>
+        </div>
 
-            <!-- Activity 1 -->
+        <!-- Activity 2 -->
+        <div id="activity2" class="tab-content">
             <div class="activity">
-                <div class="activity-title">
-                    <div class="activity-number">1</div>
-                    <h2>ทบทวนผลการทดสอบเบื้องต้น</h2>
-                </div>
-                <div class="instruction">
-                    📋 คำชี้แจง: อ้างอิงจากการทดลอง/การศึกษาจากแผนก่อนหน้า ตอบคำถามต่อไปนี้
+                <div class="activity-header">📊 กิจกรรมที่ 2: กำหนดเกณฑ์และน้ำหนักการวิเคราะห์</div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ นอกจากปัจจัยที่กล่าวมาแล้ว กลุ่มคิดว่า "มีปัจจัยอื่นใดอีก" ที่ควรนำมาพิจารณา?</div>
+                    <textarea id="q2_additional_factors" class="answer-box" placeholder="เขียนปัจจัยเพิ่มเติมที่ควรพิจารณา..."></textarea>
+                    <div class="character-count"><span id="q2_additional_factors_count">0</span>/500</div>
                 </div>
 
-                <div class="form-group">
-                    <label>❓ จากการทดสอบเบื้องต้น เทคโนโลยี SMART FARM ใดที่กลุ่มของนักเรียนคิดว่า "น่าสนใจที่สุด" และเพราะอะไร?</label>
-                    <textarea id="act1_interesting" placeholder="เขียนคำตอบของกลุ่ม..."></textarea>
+                <div class="question-block">
+                    <div class="question-text">❓ ให้นักเรียนช่วยกันกำหนด "น้ำหนักความสำคัญ" ของแต่ละเกณฑ์ (รวมกัน 100 คะแนน)</div>
+                    <div class="comparison-box">
+                        <div class="criteria-row">
+                            <label>ต้นทุนการลงทุน/บำรุงรักษา</label>
+                            <input type="number" id="weight_cost" class="weight-input" min="0" max="100" placeholder="0" onchange="updateTotal()">
+                        </div>
+                        <div class="criteria-row">
+                            <label>ความเหมาะสมกับสภาพพื้นที่และทรัพยากร</label>
+                            <input type="number" id="weight_location" class="weight-input" min="0" max="100" placeholder="0" onchange="updateTotal()">
+                        </div>
+                        <div class="criteria-row">
+                            <label>ผลตอบแทน/ประโยชน์ที่คาดว่าจะได้รับ</label>
+                            <input type="number" id="weight_benefit" class="weight-input" min="0" max="100" placeholder="0" onchange="updateTotal()">
+                        </div>
+                        <div class="criteria-row">
+                            <label>ความยาก–ง่ายในการใช้งานและซ่อมบำรุง</label>
+                            <input type="number" id="weight_ease" class="weight-input" min="0" max="100" placeholder="0" onchange="updateTotal()">
+                        </div>
+                        <div class="criteria-row">
+                            <label>ผลกระทบต่อสิ่งแวดล้อมและความยั่งยืน</label>
+                            <input type="number" id="weight_environment" class="weight-input" min="0" max="100" placeholder="0" onchange="updateTotal()">
+                        </div>
+                        <div class="criteria-row">
+                            <label>การยอมรับของชุมชนและเกษตรกร</label>
+                            <input type="number" id="weight_acceptance" class="weight-input" min="0" max="100" placeholder="0" onchange="updateTotal()">
+                        </div>
+                        <div class="criteria-total">
+                            <label>รวมทั้งสิ้น</label>
+                            <input type="number" id="total_weight" disabled value="0" style="background: #f0f0f0;">
+                        </div>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label>❓ อะไรคือ "ปัจจัยสำคัญ" ที่ต้องพิจารณาในการวิเคราะห์ความเป็นไปได้ของเทคโนโลยี SMART FARM?</label>
-                    <p>เช่น ต้นทุน ความยากง่าย สภาพพื้นที่ ผลตอบแทน ผลกระทบสิ่งแวดล้อม</p>
-                    <textarea id="act1_factors" placeholder="เขียนปัจจัยสำคัญ..."></textarea>
+                <div class="hint">
+                    💡 <strong>ตัวอย่าง:</strong> อาจให้น้ำหนักสูงกับความเหมาะสมกับพื้นที่ (25-30 คะแนน) และต้นทุน (20-25 คะแนน) รองลงมาคือผลตอบแทน และความยากง่ายในการใช้งาน
                 </div>
             </div>
+        </div>
 
-            <!-- Activity 2 -->
+        <!-- Activity 3 -->
+        <div id="activity3" class="tab-content">
             <div class="activity">
-                <div class="activity-title">
-                    <div class="activity-number">2</div>
-                    <h2>กำหนดเกณฑ์และน้ำหนักการวิเคราะห์</h2>
-                </div>
-                <div class="instruction">
-                    📋 คำชี้แจง: ระดมสมองกำหนด "เกณฑ์การวิเคราะห์" และให้น้ำหนักความสำคัญ
-                </div>
+                <div class="activity-header">🔍 กิจกรรมที่ 3: วิเคราะห์ความเป็นไปได้ของเทคโนโลยีแต่ละแนวคิด</div>
 
-                <div class="form-group">
-                    <label>❓ นอกจากปัจจัยที่กล่าวมาแล้ว กลุ่มคิดว่า "มีปัจจัยอื่นใดอีก" ที่ควรนำมาพิจารณา?</label>
-                    <textarea id="act2_otherfactors" placeholder="เขียนปัจจัยอื่นๆ..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>❓ ให้นักเรียนช่วยกันกำหนด "น้ำหนักความสำคัญ" ของแต่ละเกณฑ์ (รวมกัน 100 คะแนน)</label>
-                    <table class="criteria-table">
-                        <tr>
-                            <th>เกณฑ์การวิเคราะห์</th>
-                            <th>น้ำหนักความสำคัญ (คะแนน)</th>
-                        </tr>
-                        <tr>
-                            <td>ต้นทุนการลงทุน/บำรุงรักษา</td>
-                            <td><input type="number" id="weight_cost" min="0" max="100" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>ความเหมาะสมกับสภาพพื้นที่และทรัพยากร</td>
-                            <td><input type="number" id="weight_suitability" min="0" max="100" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>ผลตอบแทน/ประโยชน์ที่คาดว่าจะได้รับ</td>
-                            <td><input type="number" id="weight_benefit" min="0" max="100" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>ความยาก–ง่ายในการใช้งานและซ่อมบำรุง</td>
-                            <td><input type="number" id="weight_ease" min="0" max="100" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>ผลกระทบต่อสิ่งแวดล้อมและความยั่งยืน</td>
-                            <td><input type="number" id="weight_sustainability" min="0" max="100" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>การยอมรับของชุมชนและเกษตรกร</td>
-                            <td><input type="number" id="weight_acceptance" min="0" max="100" placeholder="0"></td>
-                        </tr>
-                        <tr class="total-row">
-                            <td><strong>รวม</strong></td>
-                            <td><strong id="total_weight">0</strong> / 100</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Activity 3 -->
-            <div class="activity">
-                <div class="activity-title">
-                    <div class="activity-number">3</div>
-                    <h2>วิเคราะห์ความเป็นไปได้ของเทคโนโลยีแต่ละแนวคิด</h2>
-                </div>
-                <div class="instruction">
-                    📋 คำชี้แจง: เลือกเทคโนโลยี SMART FARM อย่างน้อย 2 แนวคิดมาเปรียบเทียบ
-                </div>
-
-                <div class="form-group">
-                    <label>❓ บันทึก "จุดแข็ง–จุดอ่อน" ของแต่ละเทคโนโลยี</label>
-                    <div class="technology-compare">
+                <div class="question-block">
+                    <div class="question-text">❓ บันทึก "จุดแข็ง–จุดอ่อน" ของแต่ละเทคโนโลยี (เลือกอย่างน้อย 2 แนวคิด)</div>
+                    <div class="comparison-box">
                         <div class="tech-row">
-                            <div class="tech-label">🔧 เทคโนโลยี SMART FARM ที่ 1:</div>
-                            <input type="text" id="tech1_name" placeholder="เขียนชื่อเทคโนโลยี" style="margin-bottom: 10px;">
-                            <div class="tech-columns">
-                                <div>
-                                    <label>จุดแข็ง (ข้อดี):</label>
-                                    <textarea id="tech1_strengths" placeholder="เขียนจุดแข็ง..."></textarea>
+                            <div class="tech-name">เทคโนโลยี SMART FARM ที่ 1</div>
+                            <input type="text" id="tech1_name" class="answer-box answer-box-single" placeholder="ชื่อเทคโนโลยีที่ 1">
+                            <div style="margin-top: 10px;">
+                                <div class="strength-block" style="margin-bottom: 10px;">
+                                    <label style="font-weight: 600; display: block; margin-bottom: 8px;">💪 จุดแข็ง (ข้อดี)</label>
+                                    <textarea id="tech1_strength" class="answer-box" placeholder="เขียนจุดแข็ง..."></textarea>
                                 </div>
-                                <div>
-                                    <label>จุดอ่อน (ข้อจำกัด):</label>
-                                    <textarea id="tech1_weaknesses" placeholder="เขียนจุดอ่อน..."></textarea>
+                                <div class="weakness-block">
+                                    <label style="font-weight: 600; display: block; margin-bottom: 8px;">⚠️ จุดอ่อน (ข้อจำกัด)</label>
+                                    <textarea id="tech1_weakness" class="answer-box" placeholder="เขียนจุดอ่อน..."></textarea>
                                 </div>
                             </div>
                         </div>
 
                         <div class="tech-row">
-                            <div class="tech-label">🔧 เทคโนโลยี SMART FARM ที่ 2:</div>
-                            <input type="text" id="tech2_name" placeholder="เขียนชื่อเทคโนโลยี" style="margin-bottom: 10px;">
-                            <div class="tech-columns">
-                                <div>
-                                    <label>จุดแข็ง (ข้อดี):</label>
-                                    <textarea id="tech2_strengths" placeholder="เขียนจุดแข็ง..."></textarea>
+                            <div class="tech-name">เทคโนโลยี SMART FARM ที่ 2</div>
+                            <input type="text" id="tech2_name" class="answer-box answer-box-single" placeholder="ชื่อเทคโนโลยีที่ 2">
+                            <div style="margin-top: 10px;">
+                                <div class="strength-block" style="margin-bottom: 10px;">
+                                    <label style="font-weight: 600; display: block; margin-bottom: 8px;">💪 จุดแข็ง (ข้อดี)</label>
+                                    <textarea id="tech2_strength" class="answer-box" placeholder="เขียนจุดแข็ง..."></textarea>
                                 </div>
-                                <div>
-                                    <label>จุดอ่อน (ข้อจำกัด):</label>
-                                    <textarea id="tech2_weaknesses" placeholder="เขียนจุดอ่อน..."></textarea>
+                                <div class="weakness-block">
+                                    <label style="font-weight: 600; display: block; margin-bottom: 8px;">⚠️ จุดอ่อน (ข้อจำกัด)</label>
+                                    <textarea id="tech2_weakness" class="answer-box" placeholder="เขียนจุดอ่อน..."></textarea>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>❓ หากนำเทคโนโลยีเหล่านี้มาใช้ในชุมชน จะ "ส่งผลกระทบต่อวิถีชีวิตของเกษตรกร" อย่างไรบ้าง?</label>
-                    <textarea id="act3_impact" placeholder="เขียนผลกระทบต่อวิถีชีวิต..."></textarea>
-                </div>
-            </div>
-
-            <!-- Activity 4 -->
-            <div class="activity">
-                <div class="activity-title">
-                    <div class="activity-number">4</div>
-                    <h2>เลือกแนวคิดที่มีความเป็นไปได้สูงและประเมินความเสี่ยง</h2>
-                </div>
-                <div class="instruction">
-                    📋 คำชี้แจง: จากการวิเคราะห์ ให้กลุ่มเลือก "เทคโนโลยีที่มีความเป็นไปได้มากที่สุด" และพิจารณาความเสี่ยง
+                <div class="question-block">
+                    <div class="question-text">❓ หากนำเทคโนโลยีเหล่านี้มาใช้ในชุมชน จะ "ส่งผลกระทบต่อวิถีชีวิตของเกษตรกร" อย่างไรบ้าง?</div>
+                    <textarea id="q3_impact_farmers" class="answer-box" placeholder="อธิบายผลกระทบต่อวิถีชีวิตของเกษตรกร เช่น เวลาว่าง รายได้ โอกาสการเรียนรู้..."></textarea>
+                    <div class="character-count"><span id="q3_impact_farmers_count">0</span>/700</div>
                 </div>
 
-                <div class="form-group">
-                    <label>❓ เทคโนโลยี SMART FARM ใดที่กลุ่มเห็นว่า "มีความเป็นไปได้มากที่สุด" ในการนำมาใช้ และเพราะเหตุใด?</label>
-                    <div class="two-column-input">
-                        <div>
-                            <label style="font-size: 0.9em;">เทคโนโลยีที่เลือก:</label>
-                            <textarea id="act4_chosen_tech" placeholder="เขียนเทคโนโลยี..."></textarea>
-                        </div>
-                        <div>
-                            <label style="font-size: 0.9em;">เพราะเหตุใด:</label>
-                            <textarea id="act4_chosen_reason" placeholder="เขียนเหตุผล..."></textarea>
-                        </div>
-                    </div>
+                <div class="hint">
+                    💡 <strong>ตัวอย่างผลกระทบ:</strong> เกษตรกรมีเวลามากขึ้น เพิ่มโอกาสสร้างรายได้เพิ่มเติม ต้องเรียนรู้เทคโนโลยีใหม่ แต่ต้นทุนเริ่มต้นสูง
                 </div>
-
-                <div class="form-group">
-                    <label>❓ มี "ความเสี่ยงอะไรบ้าง" ในการนำเทคโนโลยีนี้มาใช้ และกลุ่มมีแนวทางจัดการความเสี่ยงอย่างไร?</label>
-                    <div class="risk-box">
-                        <label>⚠️ ความเสี่ยงที่คาดว่าจะเกิดขึ้น:</label>
-                        <textarea id="act4_risks" placeholder="เขียนความเสี่ยง เช่น ต้นทุนสูง การใช้งานยาก..."></textarea>
-                    </div>
-                    <div class="risk-box">
-                        <label>✅ แนวทางจัดการความเสี่ยง:</label>
-                        <textarea id="act4_risk_management" placeholder="เขียนวิธีจัดการ เช่น โครงการนำร่อง การอบรม..."></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Activity 5 -->
-            <div class="activity">
-                <div class="activity-title">
-                    <div class="activity-number">5</div>
-                    <h2>ผลกระทบระยะยาวและความยั่งยืน</h2>
-                </div>
-                <div class="instruction">
-                    📋 คำชี้แจง: ให้กลุ่มคิดถึงผลกระทบในมุมเศรษฐกิจ สังคม และสิ่งแวดล้อมในระยะยาว
-                </div>
-
-                <div class="form-group">
-                    <label>❓ ในระยะยาว การนำเทคโนโลยี SMART FARM มาใช้ จะ "ส่งผลกระทบต่อเศรษฐกิจและสังคมในชุมชน" อย่างไร?</label>
-                    <textarea id="act5_longterm_impact" placeholder="เขียนผลกระทบระยะยาว..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>❓ กลุ่มคิดว่า "จะสร้างความยั่งยืนให้กับโครงการ SMART FARM" ในชุมชนได้อย่างไร?</label>
-                    <textarea id="act5_sustainability" placeholder="เขียนแนวทางสร้างความยั่งยืน เช่น ศูนย์เรียนรู้ เครือข่ายฯ..."></textarea>
-                </div>
-            </div>
-
-            <!-- Activity 6 -->
-            <div class="activity">
-                <div class="activity-title">
-                    <div class="activity-number">6</div>
-                    <h2>ประเมินและให้ข้อเสนอแนะต่อแนวคิด</h2>
-                </div>
-                <div class="instruction">
-                    📋 คำชี้แจง: เปรียบเทียบแนวคิดที่กลุ่มพิจารณา แล้วให้ข้อเสนอแนะปรับปรุง
-                </div>
-
-                <div class="form-group">
-                    <label>❓ จากทุกแนวคิดที่กลุ่มพิจารณา "แนวคิดใดมีความเป็นไปได้มากที่สุด และน้อยที่สุด" เพราะเหตุใด?</label>
-                    <div class="comparison-box" style="background: #C8E6C9;">
-                        <label>📈 มีความเป็นไปได้มากที่สุด:</label>
-                        <textarea id="act6_most_feasible" placeholder="เขียนแนวคิด..."></textarea>
-                        <label style="margin-top: 10px;">เหตุผล:</label>
-                        <textarea id="act6_most_reason" placeholder="เขียนเหตุผล..."></textarea>
-                    </div>
-                    <div class="comparison-box" style="background: #FFCDD2;">
-                        <label>📉 มีความเป็นไปได้น้อยที่สุด:</label>
-                        <textarea id="act6_least_feasible" placeholder="เขียนแนวคิด..."></textarea>
-                        <label style="margin-top: 10px;">เหตุผล:</label>
-                        <textarea id="act6_least_reason" placeholder="เขียนเหตุผล..."></textarea>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>❓ มีส่วนใดของแนวคิดที่ควร "ปรับปรุงให้เหมาะสมกับบริบทชุมชนมากขึ้น"?</label>
-                    <textarea id="act6_improvements" placeholder="เขียนข้อเสนอปรับปรุง เช่น เพิ่มพลังงาน ออกแบบ UI ใหม่ฯ..."></textarea>
-                </div>
-            </div>
-
-            <!-- Button Group -->
-            <div class="button-group">
-                <button class="btn-export" onclick="exportToPDF()">📥 ส่งออกเป็น PDF</button>
-                <button class="btn-clear" onclick="clearForm()">🔄 ลบข้อมูลทั้งหมด</button>
             </div>
         </div>
 
-        <div class="footer">
-            <p>© 2568 โรงเรียนบัวเชดวิทยา | ส่วนวิทยาศาสตร์และเทคโนโลยี</p>
-            <p>หากมีคำถาม โปรดติดต่อครูผู้สอน 📞</p>
+        <!-- Activity 4 -->
+        <div id="activity4" class="tab-content">
+            <div class="activity">
+                <div class="activity-header">⚠️ กิจกรรมที่ 4: เลือกแนวคิดที่มีความเป็นไปได้สูงและประเมินความเสี่ยง</div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ เทคโนโลยี SMART FARM ใดที่กลุ่มเห็นว่า "มีความเป็นไปได้มากที่สุด" ในการนำมาใช้ และเพราะเหตุใด?</div>
+                    <div style="margin-top: 10px;">
+                        <label style="font-weight: 600; color: var(--color-primary); display: block; margin-bottom: 8px;">เทคโนโลยีที่เลือก:</label>
+                        <input type="text" id="q4_selected_tech" class="answer-box answer-box-single" placeholder="ระบุเทคโนโลยี">
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight: 600; color: var(--color-primary); display: block; margin-bottom: 8px;">เหตุผล:</label>
+                        <textarea id="q4_selection_reason" class="answer-box" placeholder="อธิบายเหตุผลที่เลือก..."></textarea>
+                        <div class="character-count"><span id="q4_selection_reason_count">0</span>/500</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ มี "ความเสี่ยงอะไรบ้าง" ในการนำเทคโนโลยีนี้มาใช้ และกลุ่มมีแนวทางจัดการความเสี่ยงอย่างไร?</div>
+                    <div class="two-column">
+                        <div class="risk-block">
+                            <label style="font-weight: 600; display: block; margin-bottom: 10px;">🚨 ความเสี่ยงที่คาดว่าจะเกิดขึ้น</label>
+                            <textarea id="q4_risks" class="answer-box" style="min-height: 100px;" placeholder="เขียนความเสี่ยงต่างๆ..."></textarea>
+                        </div>
+                        <div style="padding: 15px; background: #f0fff4; border-radius: 6px; border-left: 3px solid var(--color-success);">
+                            <label style="font-weight: 600; display: block; margin-bottom: 10px; color: var(--color-success);">✅ แนวทางจัดการความเสี่ยง</label>
+                            <textarea id="q4_risk_management" class="answer-box" style="min-height: 100px;" placeholder="เขียนแนวทางแก้ไข..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hint">
+                    💡 <strong>ตัวอย่างความเสี่ยง:</strong> ต้นทุนสูง → โครงการนำร่อง | ความรู้จำกัด → การอบรม | ความบกพร่องด้านเทคนิค → ซัพพอร์ตจากผู้เชี่ยวชาญ
+                </div>
+            </div>
         </div>
+
+        <!-- Activity 5 -->
+        <div id="activity5" class="tab-content">
+            <div class="activity">
+                <div class="activity-header">🌱 กิจกรรมที่ 5: ผลกระทบระยะยาวและความยั่งยืน</div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ ในระยะยาว การนำเทคโนโลยี SMART FARM มาใช้ จะ "ส่งผลกระทบต่อเศรษฐกิจและสังคมในชุมชน" อย่างไร?</div>
+                    <textarea id="q5_long_term_impact" class="answer-box" placeholder="อธิบายผลกระทบด้านเศรษฐกิจ สังคม การจ้างงาน คุณภาพชีวิต..."></textarea>
+                    <div class="character-count"><span id="q5_long_term_impact_count">0</span>/700</div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ กลุ่มคิดว่า "จะสร้างความยั่งยืนให้กับโครงการ SMART FARM" ในชุมชนได้อย่างไร?</div>
+                    <textarea id="q5_sustainability" class="answer-box" placeholder="อธิบายวิธีสร้างความยั่งยืน เช่น ศูนย์เรียนรู้ พัฒนาทักษษ เครือข่ายเกษตรกร..."></textarea>
+                    <div class="character-count"><span id="q5_sustainability_count">0</span>/700</div>
+                </div>
+
+                <div class="hint">
+                    💡 <strong>ตัวอย่าง:</strong> ผลกระทบ: เกิดอาชีพใหม่ รายได้เพิ่ม แต่ระวังความเหลื่อมล้ำ | ยั่งยืน: ศูนย์เรียนรู้ชุมชน พัฒนาทักษษเยาวชน เครือข่ายเกษตรกร สนับสนุนจากหน่วยงาน
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity 6 -->
+        <div id="activity6" class="tab-content">
+            <div class="activity">
+                <div class="activity-header">✅ กิจกรรมที่ 6: ประเมินและให้ข้อเสนอแนะต่อแนวคิด</div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ จากทุกแนวคิดที่กลุ่มพิจารณา "แนวคิดใดมีความเป็นไปได้มากที่สุด และน้อยที่สุด" เพราะเหตุใด?</div>
+                    <div class="two-column">
+                        <div style="padding: 15px; background: #e8f5e9; border-radius: 6px; border-left: 3px solid var(--color-success);">
+                            <label style="font-weight: 600; color: var(--color-success); display: block; margin-bottom: 8px;">✅ มีความเป็นไปได้มากที่สุด</label>
+                            <input type="text" id="q6_most_feasible" class="answer-box answer-box-single" placeholder="ชื่อแนวคิด" style="margin-bottom: 10px;">
+                            <label style="font-weight: 600; color: #333; display: block; margin-bottom: 8px;">เหตุผล:</label>
+                            <textarea id="q6_most_feasible_reason" class="answer-box" placeholder="อธิบายเหตุผล..."></textarea>
+                        </div>
+                        <div style="padding: 15px; background: #fff5f0; border-radius: 6px; border-left: 3px solid var(--color-warning);">
+                            <label style="font-weight: 600; color: var(--color-warning); display: block; margin-bottom: 8px;">⚠️ มีความเป็นไปได้น้อยที่สุด</label>
+                            <input type="text" id="q6_least_feasible" class="answer-box answer-box-single" placeholder="ชื่อแนวคิด" style="margin-bottom: 10px;">
+                            <label style="font-weight: 600; color: #333; display: block; margin-bottom: 8px;">เหตุผล:</label>
+                            <textarea id="q6_least_feasible_reason" class="answer-box" placeholder="อธิบายเหตุผล..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">❓ มีส่วนใดของแนวคิดที่ควร "ปรับปรุงให้เหมาะสมกับบริบทชุมชนมากขึ้น"?</div>
+                    <textarea id="q6_improvement" class="answer-box" placeholder="อธิบายส่วนที่ควรปรับปรุง และวิธีการปรับปรุง..."></textarea>
+                    <div class="character-count"><span id="q6_improvement_count">0</span>/700</div>
+                </div>
+
+                <div class="hint">
+                    💡 <strong>ตัวอย่างปรับปรุง:</strong> ปรับระบบให้น้ำให้ใช้พลังงานแสงอาทิตย์ ลดค่าใช้จ่ายระยะยาว | ออกแบบแอปให้ใช้งานง่ายสำหรับเกษตรกรสูงอายุ | ตั้งศูนย์ซ่อมบำรุงในชุมชน
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="saveAsJSON()">💾 บันทึกข้อมูล (JSON)</button>
+            <button class="btn-secondary" onclick="exportToPDF()">📄 ส่งออก PDF</button>
+            <button class="btn-primary" onclick="clearForm()">🗑️ ล้างข้อมูล</button>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            ✅ ข้อมูลถูกบันทึกแล้ว!
+        </div>
+
+        <footer>
+            <p>💚 ใบงานแผนที่ 4: วิเคราะห์ความเป็นไปได้ของแนวคิดเทคโนโลยี SMART FARM</p>
+            <p>แผนการจัดการเรียนรู้ที่ 4: วิเคราะห์ความเป็นไปได้ของแนวคิดต่างๆ</p>
+        </footer>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
-        // Set today's date as default
-        document.getElementById('groupDate').valueAsDate = new Date();
+        // Character counter function
+        function setupCharacterCounters() {
+            const textareas = document.querySelectorAll('textarea');
+            textareas.forEach(textarea => {
+                textarea.addEventListener('input', function() {
+                    const countElement = document.getElementById(this.id + '_count');
+                    if (countElement) {
+                        countElement.textContent = this.value.length;
+                    }
+                });
+            });
+        }
 
-        // Calculate weight total
-        function updateWeightTotal() {
-            const weights = [
-                parseInt(document.getElementById('weight_cost').value) || 0,
-                parseInt(document.getElementById('weight_suitability').value) || 0,
-                parseInt(document.getElementById('weight_benefit').value) || 0,
-                parseInt(document.getElementById('weight_ease').value) || 0,
-                parseInt(document.getElementById('weight_sustainability').value) || 0,
-                parseInt(document.getElementById('weight_acceptance').value) || 0
-            ];
-            const total = weights.reduce((a, b) => a + b, 0);
-            document.getElementById('total_weight').textContent = total;
+        // Update weight total
+        function updateTotal() {
+            const inputs = document.querySelectorAll('.weight-input');
+            let total = 0;
+            inputs.forEach(input => {
+                total += parseInt(input.value) || 0;
+            });
+            document.getElementById('total_weight').value = total;
             
-            if (total !== 100) {
-                document.getElementById('total_weight').style.color = '#C62828';
+            if (total > 100) {
+                document.getElementById('total_weight').style.color = 'var(--color-danger)';
+            } else if (total < 100) {
+                document.getElementById('total_weight').style.color = 'var(--color-warning)';
             } else {
-                document.getElementById('total_weight').style.color = '#2E7D32';
+                document.getElementById('total_weight').style.color = 'var(--color-success)';
             }
         }
 
-        // Weight inputs
-        document.querySelectorAll('input[type="number"]').forEach(el => {
-            el.addEventListener('change', updateWeightTotal);
-            el.addEventListener('input', updateWeightTotal);
-        });
+        // Tab switching
+        function switchTab(tabNumber) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
 
-        function collectFormData() {
+            document.getElementById('activity' + tabNumber).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Set today's date
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('groupDate').value = today;
+        }
+
+        // Save as JSON
+        function saveAsJSON() {
+            const weights = {
+                cost: document.getElementById('weight_cost').value || 0,
+                location: document.getElementById('weight_location').value || 0,
+                benefit: document.getElementById('weight_benefit').value || 0,
+                ease: document.getElementById('weight_ease').value || 0,
+                environment: document.getElementById('weight_environment').value || 0,
+                acceptance: document.getElementById('weight_acceptance').value || 0
+            };
+
             const data = {
-                groupName: document.getElementById('groupName').value || '[ไม่มีชื่อกลุ่ม]',
-                groupDate: document.getElementById('groupDate').value || '[ไม่มีวันที่]',
-                members: [
-                    document.getElementById('member1').value || '[สมาชิก 1]',
-                    document.getElementById('member2').value || '[สมาชิก 2]',
-                    document.getElementById('member3').value || '[สมาชิก 3]',
-                    document.getElementById('member4').value || '[สมาชิก 4]'
-                ],
+                groupName: document.getElementById('groupName').value,
+                groupDate: document.getElementById('groupDate').value,
+                groupMembers: document.getElementById('groupMembers').value,
                 activity1: {
-                    interesting: document.getElementById('act1_interesting').value || '[ไม่มี]',
-                    factors: document.getElementById('act1_factors').value || '[ไม่มี]'
+                    interestingTech: document.getElementById('q1_interesting_tech').value,
+                    keyFactors: document.getElementById('q1_key_factors').value
                 },
                 activity2: {
-                    otherfactors: document.getElementById('act2_otherfactors').value || '[ไม่มี]',
-                    weights: {
-                        cost: document.getElementById('weight_cost').value || '0',
-                        suitability: document.getElementById('weight_suitability').value || '0',
-                        benefit: document.getElementById('weight_benefit').value || '0',
-                        ease: document.getElementById('weight_ease').value || '0',
-                        sustainability: document.getElementById('weight_sustainability').value || '0',
-                        acceptance: document.getElementById('weight_acceptance').value || '0'
-                    }
+                    additionalFactors: document.getElementById('q2_additional_factors').value,
+                    weights: weights,
+                    totalWeight: document.getElementById('total_weight').value
                 },
                 activity3: {
                     tech1: {
-                        name: document.getElementById('tech1_name').value || '[ไม่มี]',
-                        strengths: document.getElementById('tech1_strengths').value || '[ไม่มี]',
-                        weaknesses: document.getElementById('tech1_weaknesses').value || '[ไม่มี]'
+                        name: document.getElementById('tech1_name').value,
+                        strength: document.getElementById('tech1_strength').value,
+                        weakness: document.getElementById('tech1_weakness').value
                     },
                     tech2: {
-                        name: document.getElementById('tech2_name').value || '[ไม่มี]',
-                        strengths: document.getElementById('tech2_strengths').value || '[ไม่มี]',
-                        weaknesses: document.getElementById('tech2_weaknesses').value || '[ไม่มี]'
+                        name: document.getElementById('tech2_name').value,
+                        strength: document.getElementById('tech2_strength').value,
+                        weakness: document.getElementById('tech2_weakness').value
                     },
-                    impact: document.getElementById('act3_impact').value || '[ไม่มี]'
+                    impactOnFarmers: document.getElementById('q3_impact_farmers').value
                 },
                 activity4: {
-                    chosen_tech: document.getElementById('act4_chosen_tech').value || '[ไม่มี]',
-                    chosen_reason: document.getElementById('act4_chosen_reason').value || '[ไม่มี]',
-                    risks: document.getElementById('act4_risks').value || '[ไม่มี]',
-                    risk_management: document.getElementById('act4_risk_management').value || '[ไม่มี]'
+                    selectedTech: document.getElementById('q4_selected_tech').value,
+                    selectionReason: document.getElementById('q4_selection_reason').value,
+                    risks: document.getElementById('q4_risks').value,
+                    riskManagement: document.getElementById('q4_risk_management').value
                 },
                 activity5: {
-                    longterm_impact: document.getElementById('act5_longterm_impact').value || '[ไม่มี]',
-                    sustainability: document.getElementById('act5_sustainability').value || '[ไม่มี]'
+                    longTermImpact: document.getElementById('q5_long_term_impact').value,
+                    sustainability: document.getElementById('q5_sustainability').value
                 },
                 activity6: {
-                    most_feasible: document.getElementById('act6_most_feasible').value || '[ไม่มี]',
-                    most_reason: document.getElementById('act6_most_reason').value || '[ไม่มี]',
-                    least_feasible: document.getElementById('act6_least_feasible').value || '[ไม่มี]',
-                    least_reason: document.getElementById('act6_least_reason').value || '[ไม่มี]',
-                    improvements: document.getElementById('act6_improvements').value || '[ไม่มี]'
+                    mostFeasible: document.getElementById('q6_most_feasible').value,
+                    mostFeasibleReason: document.getElementById('q6_most_feasible_reason').value,
+                    leastFeasible: document.getElementById('q6_least_feasible').value,
+                    leastFeasibleReason: document.getElementById('q6_least_feasible_reason').value,
+                    improvement: document.getElementById('q6_improvement').value
                 }
             };
-            return data;
+
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `SMART_FARM_Worksheet4_${data.groupName || 'group'}_${new Date().getTime()}.json`;
+            link.click();
+
+            showSuccessMessage();
         }
 
+        // Export to PDF
         function exportToPDF() {
-            const data = collectFormData();
-            const element = document.querySelector('.container');
-            const opt = {
-                margin: 10,
-                filename: `SMART_FARM_Worksheet4_${data.groupName}_${data.groupDate}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-            };
-            html2pdf().set(opt).from(element).save();
-            alert('✅ ส่งออก PDF สำเร็จ!');
+            alert('📱 สำหรับมือถือ: ใช้ฟังก์ชัน "พิมพ์" (Print) และเลือก "บันทึกเป็น PDF"\n\n💻 สำหรับคอมพิวเตอร์: ใช้ Ctrl+P (Windows) หรือ Cmd+P (Mac) แล้วเลือก "Save as PDF"');
         }
 
+        // Clear form
         function clearForm() {
-            if (confirm('คุณแน่ใจหรือไม่ที่ต้องการลบข้อมูลทั้งหมด?')) {
-                document.querySelectorAll('input[type="text"], textarea, input[type="number"]').forEach(el => {
-                    if (!el.hasAttribute('readonly')) {
-                        el.value = '';
-                    }
+            if (confirm('คุณแน่ใจหรือว่าต้องการล้างข้อมูลทั้งหมด?')) {
+                document.querySelectorAll('input, textarea').forEach(el => {
+                    el.value = '';
                 });
-                document.getElementById('groupDate').valueAsDate = new Date();
-                updateWeightTotal();
-                alert('✅ ลบข้อมูลสำเร็จ!');
+                setTodayDate();
+                updateTotal();
+                showSuccessMessage('ล้างข้อมูลเรียบร้อยแล้ว!');
             }
         }
 
-        // Auto-save to localStorage
-        function autoSave() {
-            const data = collectFormData();
-            localStorage.setItem('smartFarmWorksheet4', JSON.stringify(data));
+        // Show success message
+        function showSuccessMessage(msg = '✅ ข้อมูลถูกบันทึกแล้ว!') {
+            const msgEl = document.getElementById('successMessage');
+            msgEl.textContent = msg;
+            msgEl.style.display = 'block';
+            setTimeout(() => {
+                msgEl.style.display = 'none';
+            }, 3000);
         }
 
-        // Load from localStorage on page load
-        window.addEventListener('load', function() {
-            const saved = localStorage.getItem('smartFarmWorksheet4');
-            if (saved) {
-                const data = JSON.parse(saved);
-                document.getElementById('groupName').value = data.groupName;
-                document.getElementById('groupDate').value = data.groupDate;
-                data.members.forEach((member, i) => {
-                    document.getElementById(`member${i + 1}`).value = member;
-                });
-                document.getElementById('act1_interesting').value = data.activity1.interesting;
-                document.getElementById('act1_factors').value = data.activity1.factors;
-                document.getElementById('act2_otherfactors').value = data.activity2.otherfactors;
-                document.getElementById('weight_cost').value = data.activity2.weights.cost;
-                document.getElementById('weight_suitability').value = data.activity2.weights.suitability;
-                document.getElementById('weight_benefit').value = data.activity2.weights.benefit;
-                document.getElementById('weight_ease').value = data.activity2.weights.ease;
-                document.getElementById('weight_sustainability').value = data.activity2.weights.sustainability;
-                document.getElementById('weight_acceptance').value = data.activity2.weights.acceptance;
-                document.getElementById('tech1_name').value = data.activity3.tech1.name;
-                document.getElementById('tech1_strengths').value = data.activity3.tech1.strengths;
-                document.getElementById('tech1_weaknesses').value = data.activity3.tech1.weaknesses;
-                document.getElementById('tech2_name').value = data.activity3.tech2.name;
-                document.getElementById('tech2_strengths').value = data.activity3.tech2.strengths;
-                document.getElementById('tech2_weaknesses').value = data.activity3.tech2.weaknesses;
-                document.getElementById('act3_impact').value = data.activity3.impact;
-                document.getElementById('act4_chosen_tech').value = data.activity4.chosen_tech;
-                document.getElementById('act4_chosen_reason').value = data.activity4.chosen_reason;
-                document.getElementById('act4_risks').value = data.activity4.risks;
-                document.getElementById('act4_risk_management').value = data.activity4.risk_management;
-                document.getElementById('act5_longterm_impact').value = data.activity5.longterm_impact;
-                document.getElementById('act5_sustainability').value = data.activity5.sustainability;
-                document.getElementById('act6_most_feasible').value = data.activity6.most_feasible;
-                document.getElementById('act6_most_reason').value = data.activity6.most_reason;
-                document.getElementById('act6_least_feasible').value = data.activity6.least_feasible;
-                document.getElementById('act6_least_reason').value = data.activity6.least_reason;
-                document.getElementById('act6_improvements').value = data.activity6.improvements;
-                updateWeightTotal();
-            }
-        });
-
-        // Auto-save every 30 seconds
-        setInterval(autoSave, 30000);
-
-        // Save on input change
-        document.querySelectorAll('input, textarea').forEach(el => {
-            el.addEventListener('change', autoSave);
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setTodayDate();
+            setupCharacterCounters();
+            updateTotal();
         });
     </script>
 </body>
